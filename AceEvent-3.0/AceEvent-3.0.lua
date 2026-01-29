@@ -120,7 +120,14 @@ end
 --        the user have always access to them, so we save the table cost here
 local events = AceEvent.events
 AceEvent.frame:SetScript("OnEvent", function()
-	events:Fire(event)
+    local argc = 0
+    for i = 9, 1, -1 do
+        if _G["arg"..i] ~= nil then
+            argc = i
+            break
+        end
+    end
+    events:Fire(event, argc, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9)
 end)
 
 --- Finally: upgrade our old embeds
